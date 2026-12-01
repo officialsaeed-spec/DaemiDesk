@@ -1233,7 +1233,12 @@ pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
 
 #[inline]
 pub fn get_app_name() -> String {
-    hbb_common::config::APP_NAME.read().unwrap().clone()
+    let cur = hbb_common::config::APP_NAME.read().unwrap().clone();
+    if cur == "RustDesk" {
+        "DaemiDesk".to_owned()
+    } else {
+        cur
+    }
 }
 
 #[inline]
