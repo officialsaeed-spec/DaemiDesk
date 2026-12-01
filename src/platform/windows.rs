@@ -1548,7 +1548,8 @@ pub fn rename_exe_cmd(src_exe: &str, path: &str) -> ResultType<String> {
     } else {
         Ok(format!(
             "
-        move /Y \"{path}\\{src_exe_filename}\" \"{path}\\{app_name}.exe\"
+        if exist \"{path}\\{src_exe_filename}\" move /Y \"{path}\\{src_exe_filename}\" \"{path}\\{app_name}.exe\"
+        if exist \"{path}\\rustdesk.exe\" move /Y \"{path}\\rustdesk.exe\" \"{path}\\{app_name}.exe\"
         ",
         ))
     }
